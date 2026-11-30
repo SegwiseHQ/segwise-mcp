@@ -50,7 +50,7 @@ To create static ads from the findings, ask Linear Agent to plan the images in t
 
 ## Analysis timing and follow-ups
 
-Segwise analysis can take several minutes. Linear Agent should start the analysis once and keep retrieving the same job until it completes, respecting the tool's polling delay and deadline. Follow-up questions should preserve the returned conversation and organization context.
+Segwise analysis can take several minutes. Linear Agent should start the analysis once and keep retrieving the same job until it completes, respecting the tool's polling delay and deadline. Independent questions in the same chat can run concurrently. Keep each job with its question and reuse that task’s conversation and organization for follow-ups. When its preceding job is running, pass that job as `after_job_id` and poll the newly returned job.
 
 If the assistant stops before completion, ask it to retrieve the existing Segwise query result rather than start the same analysis again. Jobs are temporary and may expire or be interrupted by a server restart.
 

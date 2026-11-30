@@ -143,7 +143,9 @@ Each turn returns its own `job_id`. Poll that ID with `get_segwise_query`. On a 
 
 Queries can take several minutes. Your assistant should keep polling the same `job_id` while its status is `running`, respect `poll_after_seconds` and `execution_deadline`, and avoid duplicate starts. Polling does not extend the execution deadline. A completed result includes the answer and may include citations and a data timestamp. Query jobs are temporary and can expire or be interrupted by a service restart.
 
-If more than one organization is available, choose its name; the assistant uses the corresponding `organization_id`. For follow-ups in the same conversation and organization, preserve the returned `conversation_id`, including when delegating work to another agent. Start a fresh conversation only when you intend to reset the context. Do not reuse handles across unrelated conversations or organizations.
+You can work on independent questions in the same chat. For example, ask about Meta creative fatigue and TikTok spend at the same time. Your assistant starts each with its own Segwise conversation and can present either answer as soon as it is ready. “Break those fatigued ads down by country” continues the Meta task even if the TikTok result arrived more recently.
+
+For each independent task, omit `conversation_id` and keep the returned `organization_id`, `conversation_id` and `job_id` with the question. For a follow-up, reuse its task’s organization and conversation. If the previous turn is running, also pass its latest `job_id` as `after_job_id`. Poll the **new** job. Its `waiting_for_job_id` identifies the job it needs to finish successfully. Pass the same task identifiers when delegating. Choose the organization by name if your account has access to several.
 
 ### Edit brand context
 
