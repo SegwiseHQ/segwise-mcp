@@ -130,8 +130,8 @@ The available answers depend on the data connected to the selected organization.
 | Tool | Purpose |
 | --- | --- |
 | `list_segwise_organizations` | Lists the eligible organizations your signed-in account can access. |
-| `start_segwise_query` | Starts a job for one organization and returns a `job_id` and `conversation_id`. For analytics, use optional date and app filters and omit `operation` or set it to `analyze`. Omit it for brand edits and static ad requests. For an explicit request to save or edit a dashboard report, use `create_report` or `update_report` according to your dashboard permissions. |
-| `get_segwise_query` | Waits for or retrieves the result of a previously started query. |
+| `start_segwise_query` | Starts a job and returns its `organization_id`, `conversation_id`, and `job_id`. To queue a follow-up behind a running job, reuse that task’s `conversation_id` and set `after_job_id` to its latest `job_id`. For analytics, use optional date and app filters and omit `operation` or set it to `analyze`. Omit it for brand edits and static ad requests. For an explicit request to save or edit a dashboard report, use `create_report` or `update_report` according to your dashboard permissions. |
+| `get_segwise_query` | Polls the supplied `job_id`. While a follow-up is queued, its status is `running` and `waiting_for_job_id` identifies the preceding job. |
 
 For static ads, omit `operation`. Send the request, revisions, and the user’s actual confirmation as separate `question` values to `start_segwise_query`, preserving the `organization_id`, `conversation_id`, and app selection. For example:
 
@@ -145,7 +145,11 @@ Queries can take several minutes. Your assistant should keep polling the same `j
 
 You can work on independent questions in the same chat. For example, ask about Meta creative fatigue and TikTok spend at the same time. Your assistant starts each with its own Segwise conversation and can present either answer as soon as it is ready. “Break those fatigued ads down by country” continues the Meta task even if the TikTok result arrived more recently.
 
-For each independent task, omit `conversation_id` and keep the returned `organization_id`, `conversation_id` and `job_id` with the question. For a follow-up, reuse its task’s organization and conversation. If the previous turn is running, also pass its latest `job_id` as `after_job_id`. Poll the **new** job. Its `waiting_for_job_id` identifies the job it needs to finish successfully. Pass the same task identifiers when delegating. Choose the organization by name if your account has access to several.
+If your account has access to several organizations, choose one by name before starting. For each independent question, omit both `conversation_id` and `after_job_id`. Keep the returned IDs with the question. Use each conversation and job ID only within its original task, host chat, and organization, including when delegating.
+
+For a follow-up, reuse the organization and conversation of the task it refers to. If several tasks could match, ask the user which one they mean. If that task’s latest job is still running, pass its ID as `after_job_id`. Poll the follow-up’s **own** `job_id` until it completes or fails. If the preceding job fails, the queued follow-up also reports `failed` and its question does not run.
+
+An expired or missing `after_job_id` is rejected when starting a follow-up. If you already received a follow-up `job_id`, poll that ID directly. If the follow-up itself expires or a server restart clears the jobs, polling it returns a job-not-found error. Stop polling and check the preceding task’s outcome. Once you have its answer and the task is idle, you can submit the read-only follow-up in the same conversation with `after_job_id` omitted. If the preceding answer is missing, recover it or rerun the read-only analysis first. For a save or generation request, check the saved report, brand context, or generated assets before taking further action. Never replay an approval automatically.
 
 ### Edit brand context
 
