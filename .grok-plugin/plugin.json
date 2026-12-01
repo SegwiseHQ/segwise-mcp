@@ -1,7 +1,7 @@
 {
   "name": "segwise",
-  "version": "0.1.0",
-  "description": "Analyze advertising and creative performance using your organization's Segwise data through the hosted MCP service.",
+  "version": "0.2.0",
+  "description": "Analyze Segwise ad performance, save reports, create custom AI tags, manage brand context, and generate or edit ads after reviewing plans and token estimates.",
   "author": {
     "name": "Segwise",
     "url": "https://segwise.ai"
