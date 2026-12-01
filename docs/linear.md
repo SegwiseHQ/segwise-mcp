@@ -1,13 +1,14 @@
 # Segwise for Linear Agent
 
-Use Segwise's advertising and creative-performance insights while planning work in Linear. Ask Linear Agent to analyze creative fatigue, compare campaign performance, or identify promising creative elements, then use the findings to draft experiment tasks, creative-refresh briefs, or project updates.
+Analyze creative performance and generate static or video ads with Segwise in Linear Agent. Compare campaign results and tracked competitor ads, turn findings into creative briefs and Linear issue drafts, then review a plan before generating your next ad.
 
 Segwise supplies analytics, recommendations, and user-approved static and video ad generation through its hosted MCP server. Linear Agent can also show a proposed change to your Segwise brand context. Saving the proposal updates the brand page for the selected organization or app. Video edits create new versions in the same project. Linear issue creation and campaign management use their own tools.
 
 ## Requirements
 
 - A Linear workspace with Linear Agent and MCP connectors enabled by an administrator.
-- A Segwise account with access to an eligible organization and connected analytics data.
+- A Segwise account with access to an eligible organization. Analytics requires connected data; video creation requires video access for that organization.
+- Sufficient organization generation tokens for any paid generation you approve.
 - Permission to connect Segwise in your Linear workspace.
 
 ## Add Segwise to your workspace
@@ -30,7 +31,19 @@ Adding a directory entry does not connect a person's Segwise account. Each perso
 4. Return to Linear and confirm that Segwise is connected.
 5. Ask Linear Agent: **"List the Segwise organizations I can access."** If multiple organizations are available, choose the organization by name.
 
-The connection uses OAuth 2.1 with PKCE. The `segwise:analytics:query` grant covers analytics, saved report operations, brand edits, and video and static generation. Static generation, video renders, edits and full-quality exports can spend organization tokens. For video, show the written storyboard, any upfront illustration charge and the applicable estimate. Wait for a person’s **Make draft**, **Make full video** or **Apply edit** reply before relaying it. Leave paid choices pending in unattended tasks. For a brand change, Linear Agent must wait for a person to review the preview and supply the exact Save reply before relaying it to Segwise. An unattended task should leave the proposal pending.
+The connection uses OAuth 2.1 with PKCE. The existing `segwise:analytics:query` grant covers analytics, saved report operations, custom tags, brand edits, and video and static generation. The scope name does not mean the connection is restricted to analytics. Each workflow respects your Segwise account permissions and feature availability.
+
+Static generation, video renders, edits and full-quality exports can spend organization tokens. For video, show the written storyboard, any upfront illustration charge and the applicable estimate. Wait for a person’s **Make draft**, **Make full video** or **Apply edit** reply before relaying it. Leave paid choices pending in unattended tasks. For a brand change, Linear Agent must wait for a person to review the preview and supply the exact Save reply before relaying it to Segwise. An unattended task should leave the proposal pending.
+
+## Explore ads and manage creative context
+
+- **Analyze performance:** compare spend, CTR, CPI, CPA, ROAS, revenue, and lifetime value where your data supports them. Break results down by app, network, campaign, creative, or tag, and preview the ads behind the findings.
+- **Research competitors:** explore ads already tracked in Segwise, open available previews or clips, and compare their hooks, formats, and messaging with yours. This uses Segwise's stored catalog, not a live public-web search or competitors' private performance data.
+- **Work with reports:** summarize saved Segwise reports, explicitly request a new report, or update one you have permission to edit. Creating or updating a report saves changes in Segwise.
+- **Define custom tags:** describe a creative pattern to track, answer Segwise's clarifying questions, and confirm each step. The assistant must relay your actual replies in the same conversation.
+- **Update brand context:** review proposed changes to guidelines, tone of voice, and reference images for the organization or a selected app. Saving can replace or remove stored entries. Review the complete preview before replying **Save**.
+
+To turn these findings into Linear work, ask Linear Agent to draft an issue, brief, or project update. Segwise provides the context; Linear Agent uses Linear's own tools to create or update Linear records when requested.
 
 ## Try a workflow
 
@@ -44,11 +57,19 @@ You can also ask:
 
 Review the proposed work before asking Linear Agent to create or update issues. Answers depend on the data available to your Segwise organization.
 
-To select a reference, ask “Show my uploaded images” and choose a numbered result.
+To select a reference, ask “Show my uploaded images” and choose a numbered result. In a video-enabled organization, you can also find and select your uploaded videos. These files must already be in your Segwise uploads. A file attached to a Linear issue is not automatically transferred to Segwise; local uploads require a client capable of performing the [reference upload flow](../README.md#attach-references).
 
 To create static ads from the findings, ask Linear Agent to plan the images in this conversation. Review the concepts, sizes, and token estimate, then request edits or reply **Generate these**. Linear Agent forwards your reply, polls the resulting job, and shows the image links. If polling stops, resume the same job. For an expired job, ask for your existing static results in this conversation before considering another generation.
 
-For a video, attach reference images or footage, brainstorm concepts and revise the free written storyboard. Choosing a draft or full video approves its render and the displayed upfront illustration charge. Segwise refunds that charge when it bills a paid video. Ask for **video status** to get the finished version. For a change such as “Shorten the caption at 0:04,” review the edit estimate and reply **Apply edit**. To export a particular draft, review the export estimate and reply **Make full video**. If polling is interrupted, retrieve the existing job or ask for video status in the same conversation.
+For a video, select reference images or footage from your Segwise uploads, brainstorm concepts and revise the free written storyboard. Choosing a draft or full video approves its render and the displayed upfront illustration charge. Segwise refunds that charge when it bills a paid video. Ask for **video status** to get the finished version. For a change such as “Shorten the caption at 0:04,” review the edit estimate and reply **Apply edit**. To export a particular draft, review the export estimate and reply **Make full video**. If polling is interrupted, retrieve the existing job or ask for video status in the same conversation.
+
+For example:
+
+> Use my uploaded product photos to plan three static ads. Show the concepts, copy, sizes, references, and token estimate. Wait for my confirmation before generating.
+
+> Turn my uploaded demo footage into a 15-second video concept. Show the written storyboard, any illustration charge, and the draft/full estimates. Wait for my choice before rendering.
+
+Open generated media using the returned image and video links. Preview rendering depends on the client; a link remains available when an inline preview is not supported.
 
 ## Analysis timing and follow-ups
 
