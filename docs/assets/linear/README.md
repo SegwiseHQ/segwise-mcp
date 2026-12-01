@@ -12,9 +12,11 @@ The icon backgrounds are transparent. The white icon is intended for a dark back
 
 ## Showcase caption
 
-Use Segwise creative-performance insights to draft your next experiment with Linear Agent.
+Analyze creative performance, review a priced plan, and generate static or video ads with Segwise in Linear Agent.
 
 The showcase is a designed workflow illustration, not a screenshot of customer data or the Linear interface.
+
+Updated December 1, 2026 to reflect reviewed static and video ad generation. Video availability depends on the organization's access. Generation requires the user's explicit approval of the applicable plan and charges.
 
 ![Segwise and Linear workflow](segwise-linear-showcase-1600x1000.png)
 

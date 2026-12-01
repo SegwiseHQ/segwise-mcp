@@ -3,7 +3,7 @@
   "name": "io.github.SegwiseHQ/segwise-mcp",
   "title": "Segwise MCP",
   "description": "Analyze ad performance, manage brand context, generate static ads, and create and edit videos.",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "websiteUrl": "https://github.com/SegwiseHQ/segwise-mcp",
   "remotes": [
     {

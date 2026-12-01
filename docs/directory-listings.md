@@ -43,6 +43,6 @@ Segwise MCP connects AI assistants to the advertising and creative-performance d
 
 The optional `repository` field is omitted because the schema describes it as the server's source-code repository. `websiteUrl` points to this public overview. For directories that accept documentation repositories, use the public overview URL in their repository field and identify its documentation-only scope. Directories requiring implementation source need a separate publication decision.
 
-The manifest identifies version `0.5.0`, which adds conversational video generation and editing. Before publishing a registry release, compare the manifest version and description with the [hosted server card](https://mcp.segwise.ai/mcp/server-card).
+The manifest identifies version `1.0.0`, aligning the public MCP release with the hosted service. This release includes analytics, saved reports, brand context, and conversational static ad and video generation and editing. Before publishing a registry release, compare the manifest version and description with the [hosted server card](https://mcp.segwise.ai/mcp/server-card).
 
 This repository does not publish or submit itself to directories. Registry submission additionally requires publisher authentication, namespace ownership verification, and any directory-specific review. No directory approval or listing status is implied by these files.
