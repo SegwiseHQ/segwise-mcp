@@ -2,7 +2,7 @@
 
 The Segwise plugin connects Grok Build to the hosted Segwise MCP service for advertising analytics, saved reports, custom AI tags, brand context, and reviewed static and video ad creation.
 
-Plugin package version `0.2.0` documents the expanded service workflows. The hosted service advertises version `0.5.0`; these versions identify separate artifacts. The package contains one HTTP MCP connection and no scripts, hooks, agents, skills, LSP servers, executable dependencies, or bundled credentials.
+Plugin package version `1.0.0` documents the expanded service workflows. The hosted service advertises version `0.5.0`; these versions identify separate artifacts. The package contains one HTTP MCP connection and no scripts, hooks, agents, skills, LSP servers, executable dependencies, or bundled credentials.
 
 ## Requirements
 
@@ -80,7 +80,7 @@ Questions, reference files the user chooses to transfer, and results pass betwee
 
 On December 1, 2026, the public server card returned service version `0.5.0` with analytics, brand context, static ads, and video creation/editing in its description. Public OAuth metadata advertised `segwise:analytics:query` and authorization code with PKCE (`S256`). An unauthenticated MCP request returned `401` with the expected resource-metadata challenge.
 
-The marketplace component extractor recognizes plugin version `0.2.0` and exactly one `segwise` HTTP MCP server. These checks do not verify Grok Build sign-in or execution. The Grok CLI is not available in the preparation environment, and authenticated Grok Build installation, analytics, writes, uploads, and paid generation have not been run.
+The marketplace component extractor recognizes plugin version `1.0.0` and exactly one `segwise` HTTP MCP server. These checks do not verify Grok Build sign-in or execution. The Grok CLI is not available in the preparation environment, and authenticated Grok Build installation, analytics, writes, uploads, and paid generation have not been run.
 
 For an end-to-end test with an authorized test organization:
 
