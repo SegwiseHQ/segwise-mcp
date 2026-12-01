@@ -73,9 +73,9 @@ Open generated media using the returned image and video links. Preview rendering
 
 ## Analysis timing and follow-ups
 
-Start each independent question with `conversation_id` and `after_job_id` omitted. Several analyses can run at once in the same Linear chat. Keep each question with its organization, conversation, and job IDs.
+Use one Segwise conversation for each Linear chat and organization. Omit `conversation_id` on the first question and reuse the returned handle even when the topic changes or you resume that chat. A separate Linear chat starts with a fresh handle on its first query.
 
-For a follow-up, use the organization and conversation of the analysis it refers to. If that task’s latest job is still running, pass its ID as `after_job_id`. Each start returns a new `job_id`. To get the follow-up’s answer, poll the follow-up’s own ID until it completes or fails, respecting its polling delay and deadline.
+Wait for the first start response before submitting a second question. If the latest job in the conversation is still running, pass its ID as `after_job_id` to queue the next question. Each start returns a new `job_id`. Poll each question’s own ID until it completes or fails, respecting its polling delay and deadline.
 
 If the assistant stops before completion, ask it to retrieve the existing Segwise query result rather than start the same analysis again. Jobs are temporary and may expire or be interrupted by a server restart.
 
