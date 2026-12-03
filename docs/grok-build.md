@@ -2,7 +2,7 @@
 
 The Segwise plugin connects Grok Build to the hosted Segwise MCP service for advertising analytics, saved reports, custom AI tags, brand context, and reviewed static and video ad creation.
 
-Plugin package version `1.0.0` documents the expanded service workflows. The hosted service advertises version `0.5.0`; these versions identify separate artifacts. The package contains one HTTP MCP connection and no scripts, hooks, agents, skills, LSP servers, executable dependencies, or bundled credentials.
+Plugin package version `1.0.0` configures one hosted HTTP MCP connection. Grok manages sign-in for each user.
 
 ## Requirements
 
@@ -52,11 +52,13 @@ Static plans price concepts at the organization's image rate. Additional sizes a
 
 After an interrupted write or generation request, inspect the saved report, brand context, or existing generation status before further action. Recover existing static results or ask for video status in the same conversation. Never replay a paid or Save confirmation to recover a result.
 
-### Concurrent questions and follow-ups
+### Conversations and queued questions
 
 The tools are `list_segwise_organizations`, `start_segwise_query`, and `get_segwise_query`. For analytics, omit `operation` or use `analyze`. Use `create_report` or `update_report` only for an explicitly requested report write; omit it for brand, tag, and generation conversations.
 
-Start each independent question with `conversation_id` and `after_job_id` omitted. Keep its returned organization, conversation, and latest job ID with that task. For a follow-up, reuse the IDs of the task it refers to, even when another result arrived more recently. Ask which task the user means if it is ambiguous. If that task is running, set `after_job_id` to its latest job and poll the follow-up's own returned `job_id`.
+Use one Segwise conversation per Grok chat and organization. Omit `conversation_id` and `after_job_id` on the first query for that organization. Wait for the start response, then reuse its `conversation_id` even after a pause or topic change. If you switch organizations and later return, reuse that organization's earlier ID in this chat. A new Grok chat starts a fresh conversation.
+
+If the latest job in the conversation is still running, pass its `job_id` as `after_job_id` to queue the next question. Poll each question's own returned `job_id`. Separate chats can run concurrently.
 
 Keep polling the same job while `running`, respecting `poll_after_seconds` and `execution_deadline`. Do not duplicate a start to obtain its result. A failed predecessor causes its queued follow-up to fail without executing. For expired jobs, recover the task's outcome before retrying a read-only follow-up; never automatically retry a save or paid approval. See the [complete tool guidance](../README.md#available-tools).
 
@@ -78,14 +80,14 @@ Questions, reference files the user chooses to transfer, and results pass betwee
 
 ## Verification
 
-On December 1, 2026, the public server card returned service version `0.5.0` with analytics, brand context, static ads, and video creation/editing in its description. Public OAuth metadata advertised `segwise:analytics:query` and authorization code with PKCE (`S256`). An unauthenticated MCP request returned `401` with the expected resource-metadata challenge.
+On December 3, 2026, the [public server card](https://mcp.segwise.ai/mcp/server-card) reported hosted service version `1.0.0`. The December 1 OAuth checks found the `segwise:analytics:query` scope, authorization code with PKCE (`S256`), and a `401` response with a resource-metadata challenge for an unauthenticated MCP request.
 
 The marketplace component extractor recognizes plugin version `1.0.0` and exactly one `segwise` HTTP MCP server. These checks do not verify Grok Build sign-in or execution. The Grok CLI is not available in the preparation environment, and authenticated Grok Build installation, analytics, writes, uploads, and paid generation have not been run.
 
 For an end-to-end test with an authorized test organization:
 
 1. Run `grok plugin details segwise` and `grok mcp doctor`, then complete OAuth and list accessible organizations.
-2. Ask an analytics question, wait for its result, and ask a follow-up. Verify separate independent questions retain their own task IDs and queued follow-ups use their own jobs.
+2. Ask two questions about the same organization in one Grok chat. Verify they share a conversation ID and have distinct job IDs. If the first job is running, verify the second queues behind it. Ask about the same organization in a new chat and verify it gets a fresh conversation ID.
 3. Request a brand or custom-tag proposal and inspect the full preview/questions. Leave it pending unless the tester explicitly approves the relevant action.
 4. Request a static or video plan and inspect its complete token estimates. Verify no generation starts without the tester's actual confirmation. Exercise paid renders, edits, or exports only with an agreed test-token budget.
 5. Check reference selection and returned media presentation where supported by the host. For any approved write, inspect the saved result before considering a retry.
