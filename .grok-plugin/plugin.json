@@ -1,0 +1,13 @@
+{
+  "name": "segwise",
+  "version": "1.0.0",
+  "description": "Analyze Segwise ad performance, save reports, create custom AI tags, manage brand context, and generate or edit ads after reviewing plans and token estimates.",
+  "author": {
+    "name": "Segwise",
+    "url": "https://segwise.ai"
+  },
+  "homepage": "https://github.com/SegwiseHQ/segwise-mcp",
+  "repository": "https://github.com/SegwiseHQ/segwise-mcp",
+  "license": "MIT",
+  "keywords": ["segwise", "segwise analytics", "segwise mcp"]
+}

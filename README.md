@@ -18,6 +18,7 @@ This is the public overview, setup guide, and directory metadata for Segwise's h
 - Understand which hooks, calls to action, visuals, themes, and formats contribute to performance.
 - Ask follow-up questions, retrieve existing Segwise creative suggestions, and get recommendations on what to scale, refresh, or test.
 - Save a new dashboard report or update a report you can edit in the dashboard.
+- Create custom AI tags through a guided conversation, reviewing and confirming each step.
 - Review and save changes to your organization's or an individual app's brand context, including creative rules, tone of voice, and brand images.
 
 Ask for static ads in the same conversation as your analysis. Segwise shows a plan with the concepts, copy, references, sizes, and estimated generation tokens. Request changes or reply **Generate these** to approve the displayed plan. The estimate is the number of concepts multiplied by your organization's static-image rate. Three concepts in four sizes each produce twelve files. If all three concepts render successfully, you pay for three concepts. Additional sizes and failed renders carry no generation charge. The assistant polls the confirmation job and returns links to the finished images. If polling is interrupted, resume with the same job ID. If it has expired, ask for existing static results in the same conversation. Never resend a confirmation automatically.
@@ -116,6 +117,20 @@ Add Segwise to your Linear workspace's MCP connector directory, then connect you
 
 [Linear Agent setup guide](docs/linear.md)
 
+### Grok Build
+
+This repository includes a Grok Build plugin with one hosted HTTP MCP server, configured in [.mcp.json](.mcp.json), and metadata in [.grok-plugin/plugin.json](.grok-plugin/plugin.json). It contains no executable scripts, hooks, bundled dependencies, or local server process.
+
+For direct MCP setup:
+
+```sh
+grok mcp add --transport http segwise https://mcp.segwise.ai/mcp
+```
+
+Open `/mcps`, select Segwise, and press `i` to complete OAuth sign-in. Ask Grok to list your Segwise organizations before starting an analysis. Use either direct MCP setup or the plugin to avoid configuring the same server twice.
+
+See the [Grok Build plugin guide](docs/grok-build.md) for installation from a checkout, verification steps, and marketplace status. This integration targets the Grok Build terminal client; a marketplace submission does not publish a connector in the Grok web app.
+
 ### Other MCP clients
 
 Add a remote Streamable HTTP server with the URL above and choose OAuth authentication. Use your client's sign-in flow. See the [OAuth setup guide](docs/oauth.md) for discovery URLs, the requested scope, and troubleshooting.
@@ -173,6 +188,8 @@ OAuth authenticates your account. The connected client can use the same grant to
 
 For brand images, Segwise can fetch individual Google Drive or Dropbox files you share to prepare the preview. For a local file, open the Segwise upload link in the answer, attach the image, and return to the conversation. A Save reply adds the reviewed images to the named brand group. Your questions and results pass between your chosen client and Segwise, and Segwise may retain conversation history. The client's data policies also apply.
 
+The plugin configures HTTPS requests to `https://mcp.segwise.ai/mcp` for MCP tool discovery and calls. OAuth discovery uses `https://mcp.segwise.ai/.well-known/oauth-protected-resource/mcp` and the issuer `https://auth.segwise.ai/oauth/2.1`; authorization, token exchange, and client registration use the endpoints advertised by that issuer. The required scope is `segwise:analytics:query`. Despite its name, this grant covers analytics and the supported write and generation workflows above. Approved generation can spend organization tokens. Grok manages each user's OAuth credentials; the package contains no API keys, tokens, client secrets, or environment-variable references. Optional reference transfers use the short-lived HTTPS storage URL returned for a user-selected file, with no Segwise credentials or cookies. Media results can include Segwise-hosted previews, playback URLs, and original ad-library links; brand proposals can import user-supplied Drive or Dropbox files. See the [OAuth guide](docs/oauth.md) for the exact discovery URLs and access requirements.
+
 [Segwise Privacy Policy](https://segwise.ai/privacy-policy) · [Segwise Terms of Service](https://segwise.ai/tos)
 
 ## Directory listings
@@ -185,4 +202,4 @@ For account access or a customer-specific issue, use your existing Segwise suppo
 
 ## License
 
-The [MIT license](LICENSE) covers the documentation, metadata, and examples in this repository. Access to the hosted Segwise service is governed by your Segwise agreement and the service terms linked above.
+The [MIT license](LICENSE) covers the plugin configuration, documentation, metadata, and examples in this repository. Access to the hosted Segwise service is governed by your Segwise agreement and the service terms linked above.
