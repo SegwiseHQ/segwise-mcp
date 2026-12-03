@@ -2,6 +2,8 @@
 
 Connect your AI assistant to [Segwise](https://segwise.ai) to analyze advertising performance and generate static and video ads from plans you approve.
 
+[See how Segwise compares ad hooks and applies brand guidance to a new creative](https://segwise.ai/features/mcp/walkthrough). Before connecting your account, give your agent the [Markdown walkthrough](https://segwise.ai/features/mcp/walkthrough.md) and ask it to calculate which hook had the highest ROAS in the sample data.
+
 - **Server URL:** `https://mcp.segwise.ai/mcp`
 - **Transport:** Streamable HTTP
 - **Authentication:** OAuth 2.1 with PKCE; sign in with your Segwise account.
